@@ -1,0 +1,34 @@
+# Build (Maven / Java)
+target/
+build/
+out/
+*.class
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# VS Code
+.vscode/
+
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+frontend/build/
+
+# Logs
+*.log
+
+# Sistema operacional
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Segredos e configuração local
+.env
+*.env.local
+application-local.yml
+application-local.properties

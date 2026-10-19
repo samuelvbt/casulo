@@ -1,0 +1,15 @@
+# Padrão: Git detecta texto e usa LF (backend roda em containers Linux)
+* text=auto eol=lf
+
+# Scripts Windows precisam de CRLF
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+# Binários: nunca converter
+*.jar  binary
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.ico  binary
+*.pdf  binary

@@ -8,7 +8,7 @@ import com.jayway.jsonpath.JsonPath;
 import dev.samuelvbt.casulo.IntegrationTest;
 
 /** Ajudantes para montar famílias nos testes de integração. */
-abstract class WorkspaceIntegrationTest extends IntegrationTest {
+public abstract class WorkspaceIntegrationTest extends IntegrationTest {
 
     protected String createFamily(LoggedUser owner, String name) throws Exception {
         String created = mvc.perform(as(owner, json(post("/api/v1/workspaces"), """

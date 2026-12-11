@@ -5,6 +5,7 @@ import dev.samuelvbt.casulo.identity.api.UserSummary;
 import dev.samuelvbt.casulo.shared.error.DomainException;
 import dev.samuelvbt.casulo.workspace.api.Membership;
 import dev.samuelvbt.casulo.workspace.api.WorkspaceAccess;
+import dev.samuelvbt.casulo.workspace.api.WorkspaceCreated;
 import dev.samuelvbt.casulo.workspace.application.WorkspaceViews.MemberView;
 import dev.samuelvbt.casulo.workspace.application.WorkspaceViews.WorkspaceDetails;
 import dev.samuelvbt.casulo.workspace.application.WorkspaceViews.WorkspaceSummary;
@@ -22,6 +23,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.stream.Collectors;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -35,6 +37,7 @@ public class WorkspaceService {
     private final WorkspaceAccess access;
     private final UserDirectory userDirectory;
     private final Clock clock;
+    private final ApplicationEventPublisher events;
 
     public WorkspaceService(
             WorkspaceRepository workspaces,
@@ -42,23 +45,27 @@ public class WorkspaceService {
             VisibilityGrantRepository grants,
             WorkspaceAccess access,
             UserDirectory userDirectory,
-            Clock clock) {
+            Clock clock,
+            ApplicationEventPublisher events) {
         this.workspaces = workspaces;
         this.members = members;
         this.grants = grants;
         this.access = access;
         this.userDirectory = userDirectory;
         this.clock = clock;
+        this.events = events;
     }
 
     public void createPersonalWorkspace(UUID userId) {
         Workspace personal = workspaces.save(Workspace.personalOf(userId));
         members.save(new WorkspaceMember(personal.getId(), userId, WorkspaceRole.OWNER));
+        events.publishEvent(new WorkspaceCreated(personal.getId()));
     }
 
     public WorkspaceSummary createFamily(UUID ownerUserId, String name) {
         Workspace family = workspaces.save(Workspace.family(name, ownerUserId));
         members.save(new WorkspaceMember(family.getId(), ownerUserId, WorkspaceRole.OWNER));
+        events.publishEvent(new WorkspaceCreated(family.getId()));
         return new WorkspaceSummary(family.getId(), family.getName(), family.getType(), WorkspaceRole.OWNER);
     }
 

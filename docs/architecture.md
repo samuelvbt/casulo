@@ -39,7 +39,7 @@ Cada módulo é um pacote Java com seu próprio schema no banco. Um módulo só 
 | `notification` | E-mails: verificação de conta e convites; depois, lembretes | Nada; só reage | 1 |
 | `finance` | Categorias, formas de pagamento, cartões, contas fixas, parcelamentos, rendas, lançamentos, confirmações e "a receber" | Consultas de leitura para relatórios; evento `EntryCreated` | 2 e 3 |
 | `analytics` | Mês, acerto, quanto sobra e visão anual. Só leitura | Nada | 4 |
-| `shared` | `Money`, gerador de UUIDv7, erros padronizados, configuração de segurança | Usado por todos; precisa ficar pequeno | 1 |
+| `shared` | `Money` (a criar no Épico 2), gerador de UUIDv7, erros padronizados, configuração de segurança | Usado por todos; precisa ficar pequeno | 1 |
 
 ## Decisões de arquitetura
 

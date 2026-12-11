@@ -8,18 +8,17 @@ description = "Todo espaço novo nasce com as categorias padrão, e seus membros
 verify = "Um espaço recém-criado lista as categorias padrão; um membro autorizado cria uma com cor e orçamento em BRL; um não membro recebe 404."
 covers = []
 invariants = ["INV-1", "INV-2", "INV-3"]
-context = ["docs/architecture.md", "docs/adr/0006-dinheiro-bigdecimal.md", "backend/src/main/java/dev/samuelvbt/casulo/workspace/api/WorkspaceAccess.java", "backend/src/main/java/dev/samuelvbt/casulo/workspace/domain/WorkspacePermission.java"]
+context = ["docs/architecture.md", "docs/adr/0006-dinheiro-bigdecimal.md", "backend/src/main/java/dev/samuelvbt/casulo/workspace/api/WorkspaceAccess.java", "backend/src/main/java/dev/samuelvbt/casulo/workspace/domain/WorkspacePermission.java", "backend/src/main/java/dev/samuelvbt/casulo/workspace/application/WorkspaceService.java", "backend/src/main/java/dev/samuelvbt/casulo/workspace/application/PersonalWorkspaceCreator.java"]
 after = []
 hitl = false
 risk = "high"
-unknown = "Quem pode editar cadastros (OWNER/ADMIN ou todos exceto VIEWER) e qual a lista de categorias padrão com cores?"
 refine = true
 
 [[entry]]
 id = 2
 type = "story"
 title = "Formas de pagamento"
-description = "Membros cadastram formas de pagamento (Pix, débito, dinheiro) com um dono, que vira o 'quem pagou' padrão."
+description = "OWNER e ADMIN cadastram formas de pagamento compartilhadas e cada pessoa as suas (Pix, débito, dinheiro), com um dono que vira o 'quem pagou' padrão."
 verify = "Cria, lista e arquiva uma forma de pagamento com dono membro do espaço; dono que não é membro é recusado."
 covers = []
 invariants = ["INV-1", "INV-3"]
@@ -45,14 +44,13 @@ refine = true
 id = 4
 type = "story"
 title = "Contas fixas com vigência"
-description = "Membros cadastram contas fixas com valor, vencimento, categoria, responsável e vigência, e a API responde quais estão previstas num mês."
+description = "Contas fixas com valor, vencimento, categoria, responsável, divisão em percentuais entre membros (padrão igual) e vigência; a API responde quais estão previstas num mês."
 verify = "Uma conta com vigência de jan a jun aparece prevista em março e não em julho."
 covers = []
 invariants = ["INV-1", "INV-2", "INV-4"]
 after = [1]
 hitl = false
 risk = "medium"
-unknown = "Como representar a 'ajuda do outro' com N membros: mesma divisão do lançamento ou só um responsável por enquanto?"
 refine = true
 
 [[entry]]
@@ -60,27 +58,25 @@ id = 5
 type = "story"
 title = "Parcelamentos"
 description = "Membros cadastram um parcelamento (total, número de parcelas, cartão, primeira fatura) e a API projeta a parcela de cada mês."
-verify = "R$ 1.000,00 em 10x a partir de março mostra R$ 100,00 de março a dezembro e nada em janeiro seguinte; a soma das parcelas é sempre o total."
+verify = "R$ 1.000,00 em 10x a partir de março mostra R$ 100,00 de março a dezembro e nada no janeiro seguinte; R$ 100,00 em 3x mostra 33,34 + 33,33 + 33,33."
 covers = []
 invariants = ["INV-1", "INV-2", "INV-4"]
 after = [3]
 hitl = false
 risk = "medium"
-unknown = "Em parcelamento não divisível, o centavo restante vai na primeira ou na última parcela?"
 refine = true
 
 [[entry]]
 id = 6
 type = "story"
 title = "Rendas e descontos"
-description = "Cada pessoa cadastra seus itens mensais de renda e desconto com valor previsto e vigência, e a API lista o previsto de um mês."
-verify = "Salário e INSS de uma pessoa aparecem no previsto do mês dentro da vigência, com o desconto subtraindo."
+description = "Cada pessoa cadastra seus itens mensais de renda e desconto com valor previsto e vigência, privados desde o cadastro, e a API lista o previsto de um mês."
+verify = "Salário e INSS de uma pessoa aparecem no previsto do mês dela; outro membro sem compartilhamento ACTIVE não os vê."
 covers = []
 invariants = ["INV-1", "INV-2", "INV-3", "INV-4"]
 after = [1]
 hitl = false
 risk = "medium"
-unknown = "Rendas e descontos individuais já ficam privados no cadastro (duas chaves) ou só a partir do épico 3?"
 refine = true
 
 [[entry]]

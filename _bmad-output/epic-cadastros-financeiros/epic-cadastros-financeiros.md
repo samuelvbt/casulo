@@ -50,9 +50,9 @@ Uma família cadastra pela API tudo o que compõe o seu mês previsto, e o backe
 
 - Decision (2026-12-11): fatiado em 7 histórias pequenas, uma por cadastro, cada uma de ponta a ponta (migration, domínio, API, permissão, teste), a pedido do Samuel para caber numa sessão de implementação e revisão.
 - Decision (2026-12-11): a história 1 abre o caminho (módulo, schema, `Money`, permissão); 4 e 6 podem correr em paralelo ao ramo de cartões (2 → 3 → 5, 7).
-- Open question: quem pode criar e editar cadastros numa família — OWNER/ADMIN ou todos exceto VIEWER? (Samuel; bloqueia história 1)
-- Open question: quais são as categorias padrão e suas cores — a lista da planilha "Finanças da Casa"? (Samuel; bloqueia história 1)
-- Open question: como representar a "ajuda do outro" de uma conta fixa com N membros? (Samuel; bloqueia história 4)
-- Open question: rendas e descontos individuais já ficam privados no cadastro (duas chaves) ou só a partir do épico 3? (Samuel; bloqueia história 6)
-- Open question: em parcelamento não divisível, o centavo restante vai na primeira ou na última parcela? (Samuel; bloqueia história 5)
-- Source conflict: a arquitetura diz que `shared` já tem `Money`, mas o código do épico 1 não tem essa classe; a história 1 a cria.
+- Decision (2026-12-11): cadastros da família (categorias, contas fixas da casa, formas de pagamento compartilhadas) são editados por OWNER e ADMIN; cadastros individuais (cartões, rendas, contas fixas individuais) só pela própria pessoa. MEMBER lança e cuida dos próprios cadastros; VIEWER só consulta.
+- Decision (2026-12-11): as categorias padrão são copiadas para cada espaço quando ele é criado; `workspace` publica o evento `WorkspaceCreated` e `finance` o escuta. Lista na história 1.
+- Decision (2026-12-11): conta fixa tem um responsável (quem paga) e uma divisão em percentuais entre membros escolhidos; padrão: igual entre todos. Na confirmação (épico 3), o centavo que sobra fica com o responsável.
+- Decision (2026-12-11): no parcelamento, o centavo que sobra vai na primeira parcela (100,00 em 3x = 33,34 + 33,33 + 33,33).
+- Decision (2026-12-11): rendas e descontos individuais são privados desde o cadastro: só a própria pessoa vê, ou quem tem compartilhamento ACTIVE (`WorkspaceAccess.canSeeIndividualDataOf`).
+- Decision (2026-12-11): `Money` (value object `BigDecimal` + moeda) é criado em `shared` na história 1; a arquitetura foi corrigida para "Money: a criar no Épico 2". Resolve o conflito com o código do épico 1.

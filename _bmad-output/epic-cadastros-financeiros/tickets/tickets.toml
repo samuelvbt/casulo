@@ -1,0 +1,97 @@
+# Épico 2 — Cadastros financeiros. Ordem das tabelas = ordem de construção.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Categorias padrão com cor e orçamento"
+description = "Todo espaço novo nasce com as categorias padrão, e seus membros listam, criam, editam e arquivam categorias com cor e orçamento mensal. Abre o módulo finance, o schema, o Money e a permissão de cadastro."
+verify = "Um espaço recém-criado lista as categorias padrão; um membro autorizado cria uma com cor e orçamento em BRL; um não membro recebe 404."
+covers = []
+invariants = ["INV-1", "INV-2", "INV-3"]
+context = ["docs/architecture.md", "docs/adr/0006-dinheiro-bigdecimal.md", "backend/src/main/java/dev/samuelvbt/casulo/workspace/api/WorkspaceAccess.java", "backend/src/main/java/dev/samuelvbt/casulo/workspace/domain/WorkspacePermission.java"]
+after = []
+hitl = false
+risk = "high"
+unknown = "Quem pode editar cadastros (OWNER/ADMIN ou todos exceto VIEWER) e qual a lista de categorias padrão com cores?"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "Formas de pagamento"
+description = "Membros cadastram formas de pagamento (Pix, débito, dinheiro) com um dono, que vira o 'quem pagou' padrão."
+verify = "Cria, lista e arquiva uma forma de pagamento com dono membro do espaço; dono que não é membro é recusado."
+covers = []
+invariants = ["INV-1", "INV-3"]
+after = [1]
+hitl = false
+risk = "low"
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "Cartões com fechamento e vencimento"
+description = "Um cartão é uma forma de pagamento com dia de fechamento e de vencimento, e o backend diz em qual fatura cai uma compra numa data."
+verify = "Para um cartão que fecha dia 5, uma compra em 04/03 cai na fatura de março e uma em 05/03 ou depois na de abril (regra exata confirmada no refino)."
+covers = []
+invariants = ["INV-1", "INV-4"]
+after = [2]
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 4
+type = "story"
+title = "Contas fixas com vigência"
+description = "Membros cadastram contas fixas com valor, vencimento, categoria, responsável e vigência, e a API responde quais estão previstas num mês."
+verify = "Uma conta com vigência de jan a jun aparece prevista em março e não em julho."
+covers = []
+invariants = ["INV-1", "INV-2", "INV-4"]
+after = [1]
+hitl = false
+risk = "medium"
+unknown = "Como representar a 'ajuda do outro' com N membros: mesma divisão do lançamento ou só um responsável por enquanto?"
+refine = true
+
+[[entry]]
+id = 5
+type = "story"
+title = "Parcelamentos"
+description = "Membros cadastram um parcelamento (total, número de parcelas, cartão, primeira fatura) e a API projeta a parcela de cada mês."
+verify = "R$ 1.000,00 em 10x a partir de março mostra R$ 100,00 de março a dezembro e nada em janeiro seguinte; a soma das parcelas é sempre o total."
+covers = []
+invariants = ["INV-1", "INV-2", "INV-4"]
+after = [3]
+hitl = false
+risk = "medium"
+unknown = "Em parcelamento não divisível, o centavo restante vai na primeira ou na última parcela?"
+refine = true
+
+[[entry]]
+id = 6
+type = "story"
+title = "Rendas e descontos"
+description = "Cada pessoa cadastra seus itens mensais de renda e desconto com valor previsto e vigência, e a API lista o previsto de um mês."
+verify = "Salário e INSS de uma pessoa aparecem no previsto do mês dentro da vigência, com o desconto subtraindo."
+covers = []
+invariants = ["INV-1", "INV-2", "INV-3", "INV-4"]
+after = [1]
+hitl = false
+risk = "medium"
+unknown = "Rendas e descontos individuais já ficam privados no cadastro (duas chaves) ou só a partir do épico 3?"
+refine = true
+
+[[entry]]
+id = 7
+type = "story"
+title = "Benefícios (VA/VR)"
+description = "Uma pessoa cadastra seu cartão de benefício como forma de pagamento própria, com o crédito mensal previsto; o saldo fica para o épico 3."
+verify = "Um VR com crédito de R$ 800,00 aparece como forma de pagamento do tipo benefício e no previsto do mês da pessoa."
+covers = []
+invariants = ["INV-1", "INV-2"]
+after = [2, 6]
+hitl = false
+risk = "low"
+refine = true

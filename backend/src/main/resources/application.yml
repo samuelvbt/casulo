@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: casulo
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/casulo}
+    username: ${DB_USER:casulo}
+    password: ${DB_PASSWORD:casulo}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  mail:
+    host: ${MAIL_HOST:localhost}
+    port: ${MAIL_PORT:1025}
+
+server:
+  port: ${PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+app:
+  frontend-base-url: ${APP_FRONTEND_URL:http://localhost:3000}
+  mail-from: ${APP_MAIL_FROM:Casulo <nao-responda@casulo.app>}
+  cors-allowed-origins: ${APP_CORS_ORIGINS:http://localhost:3000}
+  verification-ttl: 24h
+  invitation-ttl: 7d
+  privacy-terms-version: "2026-12"
+  jwt:
+    # Chave só para desenvolvimento. Em produção, defina JWT_SECRET (32 bytes ou mais, em Base64).
+    secret: ${JWT_SECRET:ZGV2LW9ubHktY2FzdWxvLWp3dC1zZWNyZXQtY2hhbmdlLW1lLWluLXByb2Q=}
+    access-token-ttl: 15m
+    refresh-token-ttl: 30d

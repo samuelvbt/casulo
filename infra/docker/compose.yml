@@ -1,0 +1,31 @@
+# Serviços de desenvolvimento do Casulo.
+# Subir:   docker compose -f infra/docker/compose.yml up -d
+# Parar:   docker compose -f infra/docker/compose.yml down      (os dados do banco ficam no volume)
+# Zerar:   docker compose -f infra/docker/compose.yml down -v   (apaga o volume e os dados)
+name: casulo
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: casulo
+      POSTGRES_USER: casulo
+      POSTGRES_PASSWORD: casulo
+    ports:
+      - "5432:5432"
+    volumes:
+      - casulo-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U casulo -d casulo"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+      - "1025:1025"   # SMTP: o backend entrega os e-mails aqui
+      - "8025:8025"   # Tela web: http://localhost:8025
+
+volumes:
+  casulo-postgres:

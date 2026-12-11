@@ -6,7 +6,7 @@ parent: epic-cadastros-financeiros
 invariants: [INV-1, INV-2, INV-3]
 context: [docs/architecture.md, docs/adr/0002-postgresql-schema-por-modulo.md, docs/adr/0006-dinheiro-bigdecimal.md, docs/adr/0010-comunicacao-entre-modulos.md, docs/adr/0011-problem-details.md, backend/src/main/java/dev/samuelvbt/casulo/workspace/api/WorkspaceAccess.java, backend/src/main/java/dev/samuelvbt/casulo/workspace/domain/WorkspacePermission.java, backend/src/main/java/dev/samuelvbt/casulo/workspace/application/WorkspaceService.java, backend/src/main/java/dev/samuelvbt/casulo/workspace/application/PersonalWorkspaceCreator.java]
 after: []
-refined: false
+refined: true
 hitl: false
 risk: high
 ---
@@ -88,9 +88,9 @@ Verify: Pelo Swagger, uma conta nova vê as 16 categorias no seu espaço pessoal
 ## Notes
 
 - Decision (2026-12-11): OWNER e ADMIN editam cadastros da família; lista e cores das categorias padrão dadas pelo Samuel.
-- Assumption: a cópia roda na mesma transação da criação do espaço (`@EventListener` síncrono, como `PersonalWorkspaceCreator`), por isso REQ-05.
-- Assumption: espaços já criados no épico 1 recebem as categorias pela migration (REQ-06).
-- Assumption: arquivar em vez de apagar, porque os lançamentos do épico 3 vão apontar para categorias.
-- Assumption: nome de categoria único por espaço entre as ativas, sem diferença de maiúsculas (REQ-15).
-- Assumption: no espaço pessoal, o dono é OWNER, então pode editar tudo.
+- Decision (2026-12-11): a cópia roda na mesma transação da criação do espaço (`@EventListener` síncrono, como `PersonalWorkspaceCreator`), por isso REQ-05.
+- Decision (2026-12-11): espaços já criados no épico 1 recebem as categorias pela migration (REQ-06).
+- Decision (2026-12-11): arquivar em vez de apagar, porque os lançamentos do épico 3 vão apontar para categorias.
+- Decision (2026-12-11): nome de categoria único por espaço entre as ativas, sem diferença de maiúsculas (REQ-15).
+- Decision (2026-12-11): no espaço pessoal, o dono é OWNER, então pode editar tudo.
 - Check além dos critérios (risco alto): confirmar que nenhuma entidade de `finance` tem relacionamento JPA com outro módulo; o espaço é guardado só como `workspace_id`.

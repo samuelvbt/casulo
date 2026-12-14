@@ -54,12 +54,13 @@ Cada pessoa cadastra os próprios cartões de crédito como formas de pagamento 
 | REQ-06 | VIEWER lista | 200; vê o cartão com os dois dias | Teste de integração |
 | REQ-07 | Dono muda o fechamento de 5 para 10 | 200; a fatura de uma compra em 07/03 passa a fechar em 10/03 | Teste de integração |
 | REQ-08 | OWNER tenta editar o cartão do MEMBER | 403; dias inalterados | Teste negativo |
-| REQ-09, REQ-10, REQ-12, REQ-13 | Fecha 5, vence 15; compra em 04/03/2027 | Fecha 05/03/2027, vence 15/03/2027, mês 2027-03 | Teste de integração |
-| REQ-11 | Mesmo cartão; compra em 05/03/2027 | Fecha 05/04/2027, vence 15/04/2027, mês 2027-04 | Teste de integração |
-| REQ-12, REQ-13 | Fecha 28, vence 5; compra em 10/03/2027 | Fecha 28/03/2027, vence 05/04/2027, mês 2027-04 | Teste de integração |
-| REQ-12, REQ-13 | Fecha 28, vence 5; compra em 29/12/2026 | Fecha 28/01/2027, vence 05/02/2027, mês 2027-02 | Teste de integração |
-| REQ-14 | Fecha 31, vence 10; compra em 15/02/2027 | Fecha 28/02/2027, vence 10/03/2027, mês 2027-03 | Teste de integração |
-| REQ-11, REQ-14 | Fecha 31, vence 10; compra em 28/02/2027 | Fecha 31/03/2027, vence 10/04/2027, mês 2027-04 | Teste de integração |
+| REQ-09, REQ-10, REQ-12, REQ-13 | Fecha 5, vence 15; compra em 04/03/2027 | Fecha 05/03/2027, vence 15/03/2027, mês 2027-03 | Teste unitário da regra |
+| REQ-11 | Mesmo cartão; compra em 05/03/2027 | Fecha 05/04/2027, vence 15/04/2027, mês 2027-04 | Teste unitário da regra |
+| REQ-12, REQ-13 | Fecha 28, vence 5; compra em 10/03/2027 | Fecha 28/03/2027, vence 05/04/2027, mês 2027-04 | Teste unitário da regra |
+| REQ-12, REQ-13 | Fecha 28, vence 5; compra em 29/12/2026 | Fecha 28/01/2027, vence 05/02/2027, mês 2027-02 | Teste unitário da regra |
+| REQ-14 | Fecha 31, vence 10; compra em 15/02/2027 | Fecha 28/02/2027, vence 10/03/2027, mês 2027-03 | Teste unitário da regra |
+| REQ-11, REQ-14 | Fecha 31, vence 10; compra em 28/02/2027 | Fecha 31/03/2027, vence 10/04/2027, mês 2027-04 | Teste unitário da regra |
+| REQ-09 | Pela API: fecha 5, vence 15; compra em 04/03/2027 | 200 com fecha 05/03/2027, vence 15/03/2027, mês 2027-03 | Teste de integração |
 | REQ-15 | Consulta de fatura numa forma `PIX` | 400 | Teste negativo |
 | REQ-16 | Consulta num cartão arquivado | 404 | Teste negativo |
 | REQ-17 | Pessoa de fora consulta a fatura | 404 | Teste negativo |
@@ -81,4 +82,5 @@ Verify: Pelo Swagger, um MEMBER cria o cartão "Nubank" que fecha dia 5 e vence 
 - Decision (2026-12-14): todo cartão é individual, sem cartão compartilhado (REQ-02); o dono pode editar fechamento e vencimento (REQ-07).
 - Decision (2026-12-14): numa forma que não é cartão, dias de fechamento e vencimento enviados são ignorados, como o dono em REQ-05 da história 2.
 - Decision (2026-12-14): mudar os dias afeta só as consultas feitas depois; não há lançamentos para recalcular até o épico 3. Ver a decisão do épico sobre o mês da fatura gravado no lançamento.
+- Decision (2026-12-14): a regra da fatura (REQ-10 a REQ-14) fica numa classe de domínio pura, sem Spring e sem banco, com teste unitário para cada caso de cálculo da verificação; os demais casos ficam em teste de integração.
 - Risco médio: uma regra de fatura errada desloca gastos de mês em todos os relatórios dos épicos 3 e 4.

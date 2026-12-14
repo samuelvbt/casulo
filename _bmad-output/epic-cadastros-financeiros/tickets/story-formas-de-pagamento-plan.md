@@ -3,7 +3,7 @@ title: 'Formas de pagamento'
 type: feature
 ticket: '2'
 created: '2026-12-14'
-status: built
+status: done
 baseline_revision: '3b36ad98a53ce63ae6cc4e759dac5b418f893f3f'
 route: full
 route_source: auto

@@ -18,13 +18,13 @@ refine = true
 id = 2
 type = "story"
 title = "Formas de pagamento"
-description = "OWNER e ADMIN cadastram formas de pagamento compartilhadas e cada pessoa as suas (Pix, débito, dinheiro), com um dono que vira o 'quem pagou' padrão."
-verify = "Cria, lista e arquiva uma forma de pagamento com dono membro do espaço; dono que não é membro é recusado."
+description = "OWNER e ADMIN cadastram formas de pagamento compartilhadas, sem dono, e cada pessoa as suas (Pix, débito, dinheiro, transferência/boleto), das quais é a dona."
+verify = "OWNER cria um Pix compartilhado, MEMBER cria o próprio débito, e OWNER recebe 403 ao tentar arquivar o débito do MEMBER."
 covers = []
 invariants = ["INV-1", "INV-3"]
 after = [1]
 hitl = false
-risk = "low"
+risk = "medium"
 refine = true
 
 [[entry]]

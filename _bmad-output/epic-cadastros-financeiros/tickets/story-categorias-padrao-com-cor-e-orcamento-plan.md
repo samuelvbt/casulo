@@ -3,7 +3,7 @@ title: 'Categorias padrão com cor e orçamento'
 type: feature
 ticket: '1'
 created: '2026-12-11'
-status: built
+status: done
 baseline_revision: 'df3cbfb1aca6a09a7189e5fdc0f4cc9ef9f8f2eb'
 route: full
 route_source: auto

@@ -33,17 +33,17 @@ Um espaço tem formas de pagamento compartilhadas, sem dono, mantidas por OWNER 
 - **REQ-12 — VIEWER:** IF um VIEWER tenta criar uma forma individual, THEN a API shall responder 403.
 - **REQ-13 — Não membro:** IF quem chama não é membro do espaço, THEN a API shall responder 404.
 - **REQ-14 — Nome repetido:** IF já existe forma ativa com o mesmo nome no mesmo escopo e dono, sem diferença de maiúsculas, THEN a API shall responder 409.
-- **REQ-15 — Tipo fixo:** IF uma edição tenta mudar o tipo, THEN a API shall responder 400.
-- **REQ-16 — Evento de saída:** WHEN um membro sai ou é removido de um espaço, `workspace` shall publicar `MemberLeft` com os ids do espaço e da pessoa.
-- **REQ-17 — Arquivamento automático:** WHEN `finance` recebe `MemberLeft`, ele shall arquivar as formas individuais ativas daquela pessoa naquele espaço.
+- **REQ-15 — Tipo fixo:** IF uma edição envia um `type`, THEN a API shall ignorá-lo, manter o tipo original e responder 200.
+- **REQ-16 — Evento de saída:** WHEN um membro sai ou é removido de um espaço, `workspace` shall publicar `MembershipEnded` com os ids do espaço e da pessoa.
+- **REQ-17 — Arquivamento automático:** WHEN `finance` recebe `MembershipEnded`, ele shall arquivar as formas individuais ativas daquela pessoa naquele espaço.
 - **REQ-18 — Registro preservado:** O arquivamento automático shall manter o registro da forma, com o mesmo id, para que lançamentos antigos continuem apontando para ela.
-- **REQ-19 — Outros espaços:** WHEN `finance` arquiva por `MemberLeft`, ele shall manter ativas as formas da pessoa em outros espaços e as compartilhadas.
+- **REQ-19 — Outros espaços:** WHEN `finance` arquiva por `MembershipEnded`, ele shall manter ativas as formas da pessoa em outros espaços e as compartilhadas.
 
 ## Invariants & Boundaries
 
 - Binding invariants: `INV-1` (módulo e schema), `INV-3` (autorização)
 - Must not change: as rotas e respostas de categorias (história 1) e do épico 1.
-- Touch point: `workspace` ganha o evento `MemberLeft`, publicado tanto na saída quanto na remoção; owner: épico 1.
+- Touch point: `workspace` ganha o evento `MembershipEnded`, publicado tanto na saída quanto na remoção; owner: épico 1.
 - Out of scope: cartão de crédito com fechamento e vencimento (história 3), benefício VA/VR (história 7), "quem pagou" no lançamento (épico 3).
 
 ## Verification
@@ -58,9 +58,9 @@ Um espaço tem formas de pagamento compartilhadas, sem dono, mantidas por OWNER 
 | REQ-11 | OWNER tenta arquivar a individual do MEMBER | 403; continua ativa | Teste negativo |
 | REQ-12 | VIEWER cria individual | 403 | Teste negativo |
 | REQ-13 | Pessoa de fora pede a lista | 404 | Teste negativo |
-| REQ-02, REQ-15 | Tipo `CREDIT_CARD`; edição mudando `PIX` para `CASH` | 400 em Problem Details | Teste negativo |
+| REQ-02 | Tipo `CREDIT_CARD` | 400 em Problem Details | Teste negativo |
+| REQ-15 | Edição de uma `PIX` enviando `type: CASH` | 200; o tipo continua `PIX` | Teste de integração |
 | REQ-14 | MEMBER cria "débito nubank" já tendo "Débito Nubank"; outro MEMBER cria o mesmo nome | 409 para o primeiro; 201 para o segundo | Teste negativo |
-
 | REQ-16, REQ-17, REQ-19 | MEMBER com "Débito Nubank" na família e um Pix no espaço pessoal sai da família | Na família, o débito some da lista de ativas; o Pix pessoal e as compartilhadas continuam | Teste de integração |
 | REQ-16, REQ-17 | OWNER remove um MEMBER que tem uma forma individual | A forma do MEMBER some da lista de ativas | Teste de integração |
 | REQ-18 | Depois do arquivamento automático, consultar a forma pelo id no banco | Registro existe, arquivado, mesmo id | Teste de integração |
@@ -86,3 +86,5 @@ Verify: Pelo Swagger, numa família, o OWNER cria um Pix compartilhado, um MEMBE
 - Decision (2026-12-14): todos os membros, VIEWER inclusive, veem todas as formas ativas do espaço, compartilhadas e individuais (REQ-06), porque o lançamento do épico 3 precisa escolhê-las.
 - Decision (2026-12-14): o nome é único entre as ativas do mesmo escopo e dono (REQ-14); duas pessoas podem ter "Pix" cada uma.
 - Decision (2026-12-14): o tipo não muda depois de criado (REQ-15); para trocar, arquiva-se e cria-se outra.
+- Decision (2026-12-14): o `PUT` de edição só tem `name`; um `type` enviado é ignorado e a resposta é 200 (REQ-15 deixa de pedir 400), como aprovado no plano da história.
+- Decision (2026-12-14): o evento de saída chama-se `MembershipEnded` (REQ-16), porque cobre tanto sair quanto ser removido.

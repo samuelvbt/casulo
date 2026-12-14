@@ -4,6 +4,7 @@ import dev.samuelvbt.casulo.identity.api.UserDirectory;
 import dev.samuelvbt.casulo.identity.api.UserSummary;
 import dev.samuelvbt.casulo.shared.error.DomainException;
 import dev.samuelvbt.casulo.workspace.api.Membership;
+import dev.samuelvbt.casulo.workspace.api.MembershipEnded;
 import dev.samuelvbt.casulo.workspace.api.WorkspaceAccess;
 import dev.samuelvbt.casulo.workspace.api.WorkspaceCreated;
 import dev.samuelvbt.casulo.workspace.application.WorkspaceViews.MemberView;
@@ -109,6 +110,7 @@ public class WorkspaceService {
             ensureCanManage(actor, target);
         }
         revokeGrantsInvolving(workspaceId, targetUserId);
+        events.publishEvent(new MembershipEnded(workspaceId, targetUserId));
         members.delete(target);
     }
 

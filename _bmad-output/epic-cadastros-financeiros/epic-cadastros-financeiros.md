@@ -56,3 +56,4 @@ Uma família cadastra pela API tudo o que compõe o seu mês previsto, e o backe
 - Decision (2026-12-11): no parcelamento, o centavo que sobra vai na primeira parcela (100,00 em 3x = 33,34 + 33,33 + 33,33).
 - Decision (2026-12-11): rendas e descontos individuais são privados desde o cadastro: só a própria pessoa vê, ou quem tem compartilhamento ACTIVE (`WorkspaceAccess.canSeeIndividualDataOf`).
 - Decision (2026-12-11): `Money` (value object `BigDecimal` + moeda) é criado em `shared` na história 1; a arquitetura foi corrigida para "Money: a criar no Épico 2". Resolve o conflito com o código do épico 1.
+- Decision (2026-12-14): para o épico 3, cada lançamento no cartão guarda o mês da fatura calculado quando é criado; mudar os dias do cartão nunca move compras antigas (história 3, REQ-07).
